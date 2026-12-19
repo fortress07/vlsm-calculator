@@ -1,0 +1,131 @@
+:root {
+  --mau-chu: #1f2328;
+  --mau-phu: #59636e;
+  --mau-vien: #d1d9e0;
+  --mau-nen-phu: #f6f8fa;
+  --mau-chinh: #0969da;
+  --mau-dat: #1a7f37;
+  --mau-truot: #d1242f;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--mau-chu);
+  background: #fff;
+}
+
+header { padding: 16px 24px; border-bottom: 1px solid var(--mau-vien); }
+h1 { margin: 0; font-size: 22px; }
+h2 { margin: 0 0 8px; font-size: 16px; }
+h3 { margin: 16px 0 4px; font-size: 12px; color: var(--mau-phu); text-transform: uppercase; letter-spacing: 0.04em; }
+header p, .chu-phu { margin: 4px 0 0; color: var(--mau-phu); }
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-areas: "nhap test" "ket-qua ket-qua";
+  gap: 20px 24px;
+  padding: 20px 24px;
+  align-items: start;
+}
+.vung-nhap { grid-area: nhap; }
+.vung-ket-qua { grid-area: ket-qua; min-width: 0; }
+.vung-nhap > * + *, .vung-ket-qua > * + * { margin-top: 16px; }
+
+/* Danh sách test cao hơn form nên cho cuộn bên trong, để hàng trên chỉ cao bằng form. */
+aside {
+  grid-area: test;
+  position: relative;
+  align-self: stretch;
+  min-height: 560px;
+  border: 1px solid var(--mau-vien);
+  border-radius: 8px;
+}
+aside .ben-trong { position: absolute; inset: 0; padding: 16px; overflow-y: auto; }
+
+.hang-truong { display: flex; flex-wrap: wrap; gap: 12px; }
+.hang-truong label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 180px;
+  font-size: 13px;
+  color: var(--mau-phu);
+}
+
+input, select {
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--mau-chu);
+  background: #fff;
+  border: 1px solid var(--mau-vien);
+  border-radius: 6px;
+}
+input:focus, select:focus { outline: 2px solid var(--mau-chinh); outline-offset: -1px; }
+
+#bang-nhap { width: 100%; margin-top: 12px; border-collapse: collapse; }
+#bang-nhap th { padding: 0 8px 4px 0; text-align: left; font-size: 13px; font-weight: 600; color: var(--mau-phu); }
+#bang-nhap td { padding: 3px 8px 3px 0; }
+#bang-nhap td:last-child { width: 40px; padding-right: 0; }
+
+button {
+  padding: 6px 14px;
+  font: inherit;
+  color: var(--mau-chu);
+  background: var(--mau-nen-phu);
+  border: 1px solid var(--mau-vien);
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover { border-color: var(--mau-phu); }
+button:disabled { opacity: 0.6; cursor: default; }
+.nut-chinh { color: #fff; background: var(--mau-chinh); border-color: var(--mau-chinh); font-weight: 600; }
+.nut-chinh:hover { border-color: var(--mau-chu); }
+.nut-xoa-dong { padding: 4px 10px; }
+.hang-nut { display: flex; gap: 8px; margin-top: 12px; }
+.hang-nut .nut-chinh { margin-left: auto; padding: 6px 28px; }
+
+.khung { padding: 12px 16px; background: var(--mau-nen-phu); border: 1px solid var(--mau-vien); border-radius: 8px; }
+.khung p { margin: 4px 0; }
+.loi { color: var(--mau-truot); background: #fff5f5; border-color: var(--mau-truot); white-space: pre-line; }
+.cham { margin-top: 10px; padding: 8px 12px; background: #fff; border: 1px solid; border-radius: 6px; }
+.cham.dat { color: var(--mau-dat); border-color: var(--mau-dat); }
+.cham.truot { color: var(--mau-truot); border-color: var(--mau-truot); }
+
+#khung-ket-qua p { margin: 8px 0; }
+.cuon-ngang { overflow-x: auto; }
+.bang-ket-qua { border-collapse: collapse; font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bang-ket-qua th, .bang-ket-qua td { padding: 5px 8px; text-align: left; border: 1px solid var(--mau-vien); }
+.bang-ket-qua th { font-weight: 600; background: var(--mau-nen-phu); }
+#phan-ipv6 { margin-top: 16px; }
+#nut-csv { margin-top: 12px; }
+
+#nut-chay-het { width: 100%; margin-top: 12px; }
+.nut-test {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+  text-align: left;
+  background: #fff;
+}
+.nut-test.dang-chon { background: #ddf4ff; border-color: var(--mau-chinh); }
+.so-test { min-width: 20px; color: var(--mau-phu); }
+.ten-test { flex: 1; }
+.dau-test { font-weight: 700; }
+.dau-test.dat { color: var(--mau-dat); }
+.dau-test.truot { color: var(--mau-truot); }
+
+@media (max-width: 960px) {
+  main { grid-template-columns: minmax(0, 1fr); grid-template-areas: "nhap" "ket-qua" "test"; }
+  aside { min-height: 0; }
+  aside .ben-trong { position: static; }
+}

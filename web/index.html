@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VLSM Calculator</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>VLSM Calculator</h1>
+    <p>Chia một khối IPv4 cho nhiều subnet theo VLSM, có dự phòng và tùy chọn cấp mỗi subnet một prefix IPv6 /64.</p>
+  </header>
+
+  <main>
+    <div class="vung-nhap">
+      <form id="form-nhap" autocomplete="off">
+        <div class="hang-truong">
+          <label>Khối mạng IPv4 <input id="khoi-mang" placeholder="172.16.10.0/23"></label>
+          <label>Dự phòng ( % ) <input id="du-phong" value="20" inputmode="decimal"></label>
+          <label>Khối IPv6 ( không bắt buộc ) <input id="khoi-ipv6" placeholder="2001:db8:1::/48"></label>
+        </div>
+        <table id="bang-nhap">
+          <thead>
+            <tr><th>Tên subnet</th><th>Số host</th><th>Loại</th><th>Subnet ID IPv6 ( hex )</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div class="hang-nut">
+          <button type="button" id="nut-them">+ Thêm subnet</button>
+          <button type="button" id="nut-xoa-het">Xóa hết</button>
+          <button type="submit" class="nut-chinh">Tính</button>
+        </div>
+      </form>
+
+      <section id="khung-test" class="khung" hidden>
+        <h2 id="ten-test"></h2>
+        <p><strong>Kiểm tra:</strong> <span id="mo-ta-test"></span></p>
+        <p><strong>Kỳ vọng:</strong> <span id="ky-vong-test"></span></p>
+        <div id="cham-test" hidden></div>
+      </section>
+    </div>
+
+    <aside>
+      <div class="ben-trong">
+        <h2>18 bộ test</h2>
+        <p class="chu-phu">Bấm một test để điền sẵn dữ liệu, rồi bấm Tính để xem kết quả và chấm đạt hay không.</p>
+        <button type="button" id="nut-chay-het">Chạy cả 18 test</button>
+        <p id="tong-ket-test" class="chu-phu"></p>
+        <div id="danh-sach-test"></div>
+      </div>
+    </aside>
+
+    <div class="vung-ket-qua">
+      <p id="khung-loi" class="khung loi" hidden></p>
+      <section id="khung-ket-qua" hidden>
+        <p id="dong-khoi"></p>
+        <div class="cuon-ngang"><table id="bang-ipv4" class="bang-ket-qua"></table></div>
+        <p id="dong-tong-ket"></p>
+        <div id="phan-ipv6" hidden>
+          <h2>IPv6 ( mỗi subnet một /64 )</h2>
+          <div class="cuon-ngang"><table id="bang-ipv6" class="bang-ket-qua"></table></div>
+        </div>
+        <button type="button" id="nut-csv">Tải file CSV</button>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
